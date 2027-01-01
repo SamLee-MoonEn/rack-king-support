@@ -1,0 +1,127 @@
+:root {
+  color-scheme: light;
+  --ink: #14252a;
+  --muted: #42585c;
+  --rule: #d8e2de;
+  --green: #006447;
+  --paper: #f7f9f5;
+  font: 100%/1.75 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  letter-spacing: -.016em;
+  scroll-padding-top: 1rem;
+}
+* { box-sizing: border-box }
+body, p, h1, h2 { margin: 0 }
+.wrap { width: min(92%, 930px); margin-inline: auto }
+.draft { background: #fff0c2; color: #614927; padding: 6px 1rem; font-size: .82rem; text-align: center }
+.skip { position: absolute; left: 6px; top: -120px; padding: .65rem 1rem; background: #fff; z-index: 2 }
+.skip:focus { top: 5px }
+a { color: var(--green); text-underline-offset: .28em }
+a:focus-visible, summary:focus-visible { outline: 3px solid #1a70c6; outline-offset: 3px }
+header, footer, nav, .brand, .intro { display: flex; align-items: center; gap: 1rem }
+header, footer { justify-content: space-between; padding-block: 22px; flex-wrap: wrap }
+header { border-bottom: 1px solid var(--rule) }
+.brand { gap: 11px; min-height: 44px; font-size: 1.23rem; font-weight: 800; letter-spacing: -.05em; text-decoration: none; color: var(--ink) }
+.brand img { border-radius: 23%; height: auto }
+nav { gap: 1.45rem; flex-wrap: wrap }
+nav a, footer a { display: flex; min-height: 44px; align-items: center; font-size: .94rem }
+nav a { text-decoration: none; color: var(--muted) }
+nav a[aria-current] { color: var(--green); font-weight: 750; text-decoration: underline; text-underline-offset: .42em }
+nav a:hover, footer a:hover, .brand:hover { color: #008255 }
+.intro {
+  background: #142534;
+  border-radius: 22px;
+  color: #fff;
+  position: relative;
+  margin-top: 32px;
+  padding: clamp(1.55rem, 5vw, 3.1rem);
+  justify-content: space-between;
+}
+.intro svg { width: 32%; max-width: 260px; flex-shrink: 0; border-radius: 14px; background: #203649 }
+.eyebrow { color: var(--green); font-size: .87rem; font-weight: 750; margin-bottom: .58rem }
+.intro .eyebrow { color: #91efc9 }
+h1 { font-weight: 800; line-height: 1.25; letter-spacing: -.06em; font-size: clamp(1.78rem, 4.2vw, 2.72rem) }
+.intro p:last-child { color: #d5e4ed; font-size: 1.05rem; max-width: 24em; margin-top: .9rem }
+h2 { font-size: 1.34rem; font-weight: 750; line-height: 1.46; letter-spacing: -.045em }
+.topics { display: flex; gap: .48rem; margin-top: 1rem; margin-bottom: 1rem; flex-wrap: wrap }
+.topics a {
+  background: #fff;
+  border: 1px solid #cddbd4;
+  border-radius: 99px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: .93rem;
+  display: flex;
+  min-height: 46px;
+  justify-content: center;
+  align-items: center;
+  padding: 4px 1rem;
+}
+.topics a:last-child { background: var(--green); border-color: var(--green); color: #fff }
+.topics a:hover { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green) }
+.topics a:last-child:hover { background: #004937 }
+.chapter { display: grid; grid-template-columns: 24% minmax(0, 1fr); padding: 28px 0; gap: 20px }
+.chapter + .chapter, details + details, .policy section, footer { border-top: 1px solid var(--rule) }
+.chapter h2 { padding-top: .87rem }
+summary {
+  display: flex;
+  gap: .5rem;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  font-size: 1.075rem;
+  line-height: 1.6;
+  font-weight: 650;
+  list-style-type: none;
+  cursor: pointer;
+}
+summary::-webkit-details-marker { display: none }
+summary::after { content: ""; flex: none; margin-right: .65rem; width: .54rem; height: .54rem; border-bottom: 2px solid; border-right: 2px solid; transform: translateY(-.13rem) rotate(45deg); color: var(--green) }
+details[open] summary::after { transform: translateY(.17rem) rotate(-135deg) }
+details[open] summary, summary:hover { color: var(--green) }
+details p { margin: 0 clamp(.15rem, 4vw, 2.9rem) 1.25rem 0; color: var(--muted) }
+details p + p { margin-top: -.7rem }
+.contact { background: #e2f4eb; border-radius: 20px; padding: clamp(1.32rem, 4vw, 2.25rem); margin: 16px 0 42px }
+.contact p, .policy p + p { margin-top: .7rem }
+.pending { font-size: .94rem; padding: .85rem 1rem; color: #67450b; background: #fff1cb; margin-top: 1.2rem; border-radius: .7rem }
+footer { font-size: .93rem; color: var(--muted); margin-top: 44px }
+.policy { max-width: 725px; margin: clamp(2rem, 6vw, 4rem) auto }
+.policy .lead { margin-top: 1rem; padding-bottom: 2rem; font-size: 1.14rem; color: var(--muted) }
+.policy section { padding: 1.8rem 0 }
+.policy h2 { margin-bottom: .75rem }
+.policy ul { margin: 0; padding-left: 1.2rem }
+.policy li + li { margin-top: .5rem }
+.policy li::marker { color: var(--green) }
+.back { display: inline-flex; align-items: center; min-height: 44px; margin-top: .95rem }
+@media (max-width: 680px) {
+  .wrap { width: 90% }
+  header { padding: 16px 0 10px; column-gap: 14px; row-gap: 5px }
+  .brand { font-size: 1.12rem; gap: 8px }
+  nav { gap: 1rem }
+  nav a { font-size: .87rem }
+  .intro { margin-top: 20px }
+  .intro svg { width: 25% }
+  .intro p:last-child { font-size: .98rem }
+  .topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .topics a { text-align: center; font-size: .88rem; padding-inline: .4rem }
+  .chapter { display: block; padding-block: 20px }
+  .chapter h2 { padding-top: 0; margin-bottom: .25rem }
+  h2 { font-size: 1.24rem }
+  summary { font-size: 1rem }
+  details p { margin-right: .1rem }
+  .policy .lead { font-size: 1.04rem }
+}
+@media (max-width: 490px) {
+  .intro svg { display: none }
+}
+@media (max-width: 399px) {
+  .brand { width: 100% }
+  header { gap: 2px }
+}
+@media (forced-colors: active) {
+  .intro, .contact { border: 1px solid }
+}
